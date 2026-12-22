@@ -19,7 +19,9 @@ export function createEmptyDraft(): AuditDraft {
     return {
         id: CURRENT_DRAFT_ID,
         title: `Audit toiture du ${new Date().toLocaleDateString('fr-FR')}`,
-        roofType: 'Tuiles terre cuite',
+        companyName: '',
+        companyLogoDataUrl: null,
+        roofType: '',
         globalSummary: '',
         client: {
             fullName: '',
@@ -31,5 +33,27 @@ export function createEmptyDraft(): AuditDraft {
         },
         items: [],
         updatedAt: new Date().toISOString(),
+    };
+}
+type LegacyDraftInput = Partial<AuditDraft> & {
+    roof_type?:string | null;
+    company_name?: string | null;
+    company_logo_data_url?:string | null;
+};
+export function normalizeDraft(saved?: LegacyDraftInput | null): AuditDraft {
+    const base = createEmptyDraft();
+    if(!saved) return base;
+
+    return {
+        ...base,
+        ...saved,
+        id:CURRENT_DRAFT_ID,
+        companyName: saved.companyName ?? '',
+        companyLogoDataUrl: saved.companyLogoDataUrl ?? saved.company_logo_data_url ?? null,
+        roofType: saved.roofType ?? saved.roof_type ?? '',
+        globalSummary: saved.globalSummary ?? '',
+        client: {...base.client,...(saved.client ?? {}),},
+        items: Array.isArray(saved.items) ? saved.items : [],
+        updatedAt: saved.updatedAt ?? new Date().toISOString(),
     };
 }

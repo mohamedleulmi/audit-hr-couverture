@@ -3,7 +3,7 @@ import { Camera, ImagePlus, Trash2 } from 'lucide-react';
 import {
     ROOF_CATEGORIES,
     type AuditItemDraft,
-    type RoofCategory,
+    
     type Severity,
 } from '../types/audit';
 import { compressImageToDataUrl } from '../lib/imageUtils';
@@ -56,18 +56,20 @@ export function AuditItemEditor({ item, index, onChange, onRemove }: AuditItemEd
                 </button>
             </div>
 
-            {/* Sélection Catégorie */}
-            <select
-                value={item.category}
-                onChange={(e) => onChange({ ...item, category: e.target.value as RoofCategory })}
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium"
-            >
-                {ROOF_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                        {cat}
-                    </option>
-                ))}
-            </select>
+        {/* Zone / Constat en saisie libre + suggestions */}
+      <input
+        type="text"
+        list={`roof-category-suggestions-${item.id}`}
+        value={item.category}
+        onChange={(e) => onChange({ ...item, category: e.target.value })}
+        placeholder="Zone ou constat (ex: Noue gauche, Velux chambre...)"
+        className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium"
+      />
+      <datalist id={`roof-category-suggestions-${item.id}`}>
+        {ROOF_CATEGORIES.map((cat) => (
+          <option key={cat} value={cat} />
+        ))}
+      </datalist>
 
             {/* Niveau de sévérité */}
             <div className="grid grid-cols-4 gap-1.5">

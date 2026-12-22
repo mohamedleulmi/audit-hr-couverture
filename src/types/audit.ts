@@ -9,7 +9,16 @@ export const ROOF_CATEGORIES = [
     'Charpente & Isolation',
 ] as const;
 
-export type RoofCategory = (typeof ROOF_CATEGORIES)[number];
+export type RoofCategory = string;
+export const ROOF_TYPE_SUGGESTIONS = [
+    'Couverture (Tuiles / Ardoises)',
+    'Faîtage & Arêtiers',
+    'Zinguerie & Solins',
+    'Gouttières & Descentes',
+    'Étanchéité & Fenêtres de toit',
+    'Charpente & Isolation',
+] as const;
+
 
 export interface ClientInfo {
     fullName: string;
@@ -31,6 +40,8 @@ export interface AuditItemDraft {
 export interface AuditDraft {
     id: string;
     title: string;
+    companyName:string;
+    companyLogoDataUrl:string | null;
     roofType: string;
     globalSummary: string;
     client: ClientInfo;
